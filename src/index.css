@@ -1,33 +1,39 @@
+@import url("https://fonts.googleapis.com/css2?family=Send+Flowers&display=swap");
+
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  background-color: #fff5f2;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+  --base-color: #fff5f2;
+  --dark-color: #f5babb;
+  --light-shadow: #fafafa;
+  --dark-shadow: #d29c9d;
+  --text-color: #940040;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
   min-height: 100vh;
+  background-color: var(--base-color);
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+header {
+  display: flex;
+  flex-direction: row;
+  width: 100vw;
+  justify-content: space-between;
 }
 
 h1 {
@@ -36,33 +42,29 @@ h1 {
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
+  width: 30vw;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  border: 2vw solid var(--base-color);
+  background: linear-gradient(145deg, var(--dark-color), var(--base-color));
+  background-clip: padding-box;
+  box-shadow: 10px 10px 35px var(--dark-shadow),
+    -20px -20px 29px var(--light-shadow);
+
+  font-family: "Send Flowers", cursive;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--text-color);
+  font-size: 5vw;
+  line-height: 5vw;
+
+  padding: 20px;
 }
 button:hover {
-  border-color: #646cff;
+  cursor: pointer;
 }
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+button:focus {
+  width: 28vw;
+  box-shadow: 5px 5px 10px var(--dark-shadow),
+    -5px -5px 10px var(--light-shadow);
 }
