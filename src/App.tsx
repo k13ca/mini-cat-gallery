@@ -4,6 +4,7 @@ import PhotoModal from './components/PhotoModal'
 import './index.css'
 import { useFetchCats } from './services/Catservice'
 import PhotoTile, { PhotoLoading } from './components/PhotoTile'
+import type { CatApiDto } from './models/catApiDto.model'
 
 function App() {
   const { data, loading, error, refetch } = useFetchCats()
@@ -44,7 +45,7 @@ function App() {
               <p>{error.message}</p>
             </div>
           ) : (
-            data.map((photo) =>
+            data?.map((photo: CatApiDto) =>
               loading ? (
                 <PhotoLoading key={photo.id} />
               ) : (
