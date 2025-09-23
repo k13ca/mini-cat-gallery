@@ -2,9 +2,9 @@ import { useState } from 'react'
 import './App.css'
 import PhotoModal from './components/PhotoModal'
 import './index.css'
-import { useFetchCats } from './services/Catservice'
 import PhotoTile, { PhotoLoading } from './components/PhotoTile'
 import type { CatApiDto } from './models/CatApiDto.model'
+import { useFetchCats } from './services/CatService'
 
 function App() {
   const { data, loading, error, refetch } = useFetchCats()
