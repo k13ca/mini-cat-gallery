@@ -4,7 +4,7 @@ import PhotoModal from './components/PhotoModal'
 import './index.css'
 import { useFetchCats } from './services/Catservice'
 import PhotoTile, { PhotoLoading } from './components/PhotoTile'
-import type { CatApiDto } from './models/catApiDto.model'
+import type { CatApiDto } from './models/CatApiDto.model'
 
 function App() {
   const { data, loading, error, refetch } = useFetchCats()

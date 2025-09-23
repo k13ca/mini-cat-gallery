@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import type { CatApiDto } from "../models/catApiDto.model";
+import type { CatApiDto } from "../models/CatApiDto.model";
 
 type FetchState<T> = {
   data: T | undefined;
