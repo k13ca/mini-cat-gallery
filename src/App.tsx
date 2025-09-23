@@ -3,23 +3,20 @@ import './App.css'
 import PhotoModal from './components/PhotoModal'
 import './index.css'
 import { useFetchCats } from './services/Catservice'
+import PhotoTile, { PhotoLoading } from './components/PhotoTile'
 
 function App() {
   const { data, loading, error, refetch } = useFetchCats()
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null)
 
 
-  if (loading) return <p>Loading…</p>
-  if (error) return <p>Error: {error.message}</p>
-  if (!data) return <p>no data</p>
-
   return (
     <>
       <div className='content'>
         <header>
-          <div>
+          <div style={{ width: "60%" }}>
             <h1>Mini Cat Gallery</h1>
-            <p>gdbwuibd bnc  vcsjcb sjbvbsv s vjs v</p>
+            <p>Mini Cat Gallery is a simple site that displays cat photos. Click the Refresh cats button to load new, random cat pictures. You can click any photo to view it in a larger modal.</p>
           </div>
           <div className='button'>
             <button
@@ -33,17 +30,35 @@ function App() {
             </button>
           </div>
         </header>
-        <div className='grid-photos'>
-          {data.map((photo) => (
-            <div className='cat-photo' key={photo.id} onClick={() => setSelectedPhoto(photo.url)}>
-              <img
-                src={photo.url}
-                alt={`image-${photo.id}`}
-                loading="lazy"
-              />
+
+        <div className="grid-photos">
+          {!data ? (
+            <div>
+              <h2>No data</h2>
+              <div className="loader" />
             </div>
-          ))}
-        </div >
+
+          ) : error ? (
+            <div>
+              <h2>Error</h2>
+              <p>{error.message}</p>
+            </div>
+          ) : (
+            data.map((photo) =>
+              loading ? (
+                <PhotoLoading key={photo.id} />
+              ) : (
+                <PhotoTile
+                  key={photo.id}
+                  id={photo.id}
+                  url={photo.url}
+                  onClick={setSelectedPhoto}
+                />
+              )
+            )
+          )}
+        </div>
+
       </div>
 
       <PhotoModal isOpen={!!selectedPhoto} onClose={() => setSelectedPhoto(null)}>

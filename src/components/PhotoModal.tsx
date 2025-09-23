@@ -16,7 +16,7 @@ export default function PhotoModal({ isOpen, onClose, children }: PhotoModalProp
                 className="modal-content"
                 onClick={(e) => e.stopPropagation()}
             >
-                <div>
+                <div className="modal-bar">
                     <div className="modal-close" onClick={onClose}>
                         ✖
                     </div>
